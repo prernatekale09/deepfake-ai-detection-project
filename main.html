@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepFake Detection</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0f0f0f;
+            color: #fff;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 50px;
+            background-color: #1a1a1a;
+        }
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4efcb5;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 16px;
+        }
+        nav a:hover {
+            color: #4efcb5;
+        }
+        .hero {
+            background-image: url('main deepfake detection image.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            color: #4efcb5;
+            font-size: 36px;
+        }
+        .hero p {
+            margin-top: 10px;
+            color: #ccc;
+            font-size: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            font-size: 18px;
+            background-color: #4efcb5;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .hero button:hover {
+            background-color: #3dc99f;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+            background-color: #111;
+        }
+        .feature-box {
+            width: 300px;
+            margin: 10px;
+            padding: 20px;
+            background-color: #1f1f1f;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .feature-box h3 {
+            color: #4efcb5;
+        }
+        .feature-box p {
+            color: #ccc;
+            font-size: 14px;
+        }
+        .container {
+            background-image: url('upload bg image deepfake detection.webp');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero {
+            background-image: url('main deepfake detection image.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+
+    
+        .upload-box {
+            border: 2px dashed #4efcb5;
+            padding: 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        #fileInput {
+            display: none;
+        }
+        .upload-box label {
+            color: #4efcb5;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            background-color: #4efcb5;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3dc99f;
+        }
+        .formats {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">DeepFake Detection</div>
+    <div>
+        <a href="#">Detect</a>
+        <a href="#">Logout</a>
+    </div>
+</nav>
+
+<!-- Main Page Content -->
+<div id="main-content">
+    <div class="hero">
+        <h1>Advanced DeepFake Detection</h1>
+        <p>Protect yourself from digital deception with our state-of-the-art deepfake detection technology. Upload your video and get instant analysis powered by advanced AI.</p>
+        <button onclick="startDetection()">Start Detection</button>
+    </div>
+
+    <div class="features">
+        <div class="feature-box">
+            <h3>High Accuracy</h3>
+            <p>Our advanced AI model achieves industry-leading accuracy in detecting manipulated content.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Real-Time Analysis</h3>
+            <p>Get instant results with our efficient processing system and detailed confidence scores.</p>
+        </div>
+        <div class="feature-box">
+            <h3>User-Friendly</h3>
+            <p>Simple upload process and clear visualization of results make detection accessible to everyone.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function startDetection() {
+        document.getElementById('main-content').innerHTML = `
+        <div class="container">
+            <div class="content-box">
+                <h1>Detect DeepFake Videos</h1>
+                <p>Upload your video for AI-powered analysis to detect potential manipulation.</p>
+                
+                <div class="upload-box" onclick="document.getElementById('fileInput').click();">
+                    <label for="fileInput">Choose Video</label>
+                    <input type="file" id="fileInput" accept="video/mp4,video/x-m4v,video/*">
+                </div>
+
+                <button onclick="analyzeVideo()">Analyze Video</button>
+                <p class="formats">Supported formats: MP4, AVI, MOV (Max size: 100MB)</p>
+            </div>
+        </div>`;
+    }
+
+    function analyzeVideo() {
+        const fileInput = document.getElementById('fileInput');
+        
+        if (!fileInput || !fileInput.files.length) {
+            alert('Please choose a video first.');
+            return;
+        }
+
+        const file = fileInput.files[0];
+        const fileType = file.type;
+
+        
+
+        // Validate file type and size
+        if (!fileType.startsWith('video')) {
+            alert('Invalid file type. Please upload a valid video.');
+            return;
+        }
+        
+        if (file.size > 100 * 1024 * 1024) {  // 100MB limit
+            alert('File size exceeds 100MB. Please upload a smaller file.');
+            return;
+        }
+
+        alert(`Analyzing video: ${file.name}`);
+        // Add backend integration here to process the video
+    }
+</script>
+
+</body>
+</html>
